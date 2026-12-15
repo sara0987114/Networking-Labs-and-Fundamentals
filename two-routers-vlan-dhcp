@@ -1,0 +1,20 @@
+  # Multi-Branch Network Lab: Inter-VLAN Routing, DHCP & Default Routing
+
+## Project Overview
+This Cisco Packet Tracer lab demonstrates the design and configuration of a segmented multi-branch network connecting two routers (R1 and R2) over a point-to-point Serial link. It implements VLAN segmentation, Router-on-a-Stick (802.1Q), automated IP allocation via DHCP, and Default Static Routing for end-to-end connectivity.
+
+## Network Architecture & Features
+- VLAN Segmentation: Separated department traffic into VLAN 10 (192.168.10.0/24) and VLAN 20 (192.168.20.0/24) using Access and Trunk switch ports.
+- Inter-VLAN Routing: Configured router sub-interfaces with dot1Q encapsulation to route traffic between isolated VLANs.
+- DHCP Server Configuration: Configured router-based DHCP pools with excluded gateway addresses (192.168.10.1, 192.168.20.1) to dynamically assign IP configurations to end hosts.
+- Inter-Router Connectivity: Connected R1 and R2 via a /30 Serial link (10.0.12.0/30) and configured Default Static Routes (0.0.0.0 0.0.0.0) for efficient bidirectional routing.
+
+## Verification & Testing
+1. Switch Verification: Confirmed VLAN assignments (show vlan brief) and active trunk links (show interfaces trunk).
+2. DHCP Allocation: Verified automatic IP address, subnet mask, and default gateway assignment on client PCs.
+3. End-to-End Connectivity: Verified successful ICMP ping across different VLANs and across both routers.
+
+## Repository Contents
+- Two-Routers-VLAN-DHCP-DefaultRoute.pkt — Complete Cisco Packet Tracer simulation file.
+- configs.txt — Full CLI configuration commands for switches and routers.
+- screenshots/ — Topology diagram and verification outputs.
