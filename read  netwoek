@@ -1,0 +1,23 @@
+# Wireless LAN Connected to Cloud WAN in Cisco Packet Tracer
+
+## Overview
+This project demonstrates a wireless local area network (WLAN) configured in Cisco Packet Tracer with multiple wireless laptop clients connected to a wireless router and linked to a **WAN Cloud (Cloud-PT)** to simulate external network connectivity.
+
+---
+
+## Topology & ComponentWAN / External Simulation:n:** Cloud-PT (Cloud0, interface Eth6Wireless Router:r:** Wireless router connected to Cloud0 via 0/1 (Internet side) and serving wireless clients on the local sidWireless Clients:s:** Laptop0, Laptop1, and Laptop2 connected wirelesslWireless Network (SSID):):** Configured on the router (including sara_WIFI / sara-eee setups)[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span)
+
+---
+
+## Verification & Test Results
+Connectivity across the wireless clients and simulation packets was testedCisco Packet Tracerer** using ICMP PDU tests:
+* Laptop1 -> Laptop2 (ICMP): **Successful**
+* Laptop0 -> Laptop1 (ICMP): **Successful**
+* Laptop1 -> Laptop2 (ICMP): **Successful**
+
+---
+
+## Project Structure
+* Wireless-Cloud-Network.pkt — Cisco Packet Tracer simulation file.
+* screenshots/ — Topology snapshot with Cloud0, wireless router, laptops, and Successful ICMP PDU results.
+* README.md — Project documentation.
