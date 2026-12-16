@@ -1,0 +1,53 @@
+# Wireless LAN (WLAN) Configuration in Cisco Packet Tracer
+
+## Project Overview
+This project demonstrates the design, configuration, and verification of a Wireless Local Area Network (WLAN) using a WRT300N Wireless Router and multiple wireless end devices (Laptop0, Laptop1, and Laptop2) in Cisco Packet Tracer.
+
+---
+
+## Network Topology & Devices
+* Wireless Router: Linksys WRT300N (Wireless Router0)
+* Wireless Clients: 3 Laptops (Laptop0, Laptop1, Laptop2) equipped with wireless network adapters
+* Wireless Network Name (SSID): sara_WIFI
+* Network Mode: Mixed (2.4 GHz, Channel 10 - 2.457 GHz)
+* SSID Broadcast: Enabled
+
+---
+
+## IP Addressing & DHCP Configuration
+The wireless router acts as the default gateway and DHCP server for all connected wireless clients:
+* Router LAN IP Address: 192.168.0.1
+* Subnet Mask: 255.255.255.0 (/24)
+* DHCP Server: Enabled
+* DHCP IP Address Range: 192.168.0.100 – 192.168.0.149 (Max 50 users)
+
+| Device | Interface | IP Assignment | IP Address | Subnet Mask | Default Gateway |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Wireless Router0 | LAN / Wireless | Static | 192.168.0.1 | 255.255.255.0 | N/A |
+| Laptop0 | Wireless0 | DHCP | 192.168.0.100 | 255.255.255.0 | 192.168.0.1 |
+| Laptop1 | Wireless0 | DHCP | 192.168.0.101 | 255.255.255.0 | 192.168.0.1 |
+| Laptop2 | Wireless0 | DHCP | 192.168.0.102 | 255.255.255.0 | 192.168.0.1 |
+
+---
+
+## Implementation Steps
+1. Wireless Router Basic Setup:
+   * Verified LAN IP (192.168.0.1) and enabled the built-in DHCP server (192.168.0.100 – 192.168.0.149).
+2. Wireless Parameters Configuration:
+   * Set Network Mode to Mixed and SSID to sara_WIFI with SSID Broadcast set to Enabled.
+3. Client Association:
+   * Connected Laptop0, Laptop1, and Laptop2 to sara_WIFI via Desktop -> PC Wireless -> Connect and verified automatic DHCP IP assignment.
+
+---
+
+## Connectivity Verification
+End-to-end wireless connectivity was verified using ICMP PDU packets and ping tests across all wireless clients:
+* Laptop2 -> Laptop0: Successful
+* Laptop1 -> Laptop2: Successful
+* Laptop0 -> Laptop1: Successful
+
+---
+
+## Repository Files
+* Wireless-Network-Sara.pkt — Cisco Packet Tracer simulation file.
+* screenshots/ — Topology diagram, router GUI configuration, and PDU connectivity test results.
