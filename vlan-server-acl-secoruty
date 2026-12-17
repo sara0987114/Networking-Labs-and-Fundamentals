@@ -1,0 +1,44 @@
+# Network Segmentation & Server Access Control (VLANs + Extended ACL)
+
+## Project Overview
+This project demonstrates an enterprise network design in Cisco Packet Tracer that separates departments using VLANs and Router-on-a-Stick (Inter-VLAN Routing), while enforcing security through an Extended Access Control List (ACL) so that only Managers can access the protected server.
+
+---
+
+## Network Topology & Devices
+* 1 Router: Cisco 2911 / 1941 (Inter-VLAN Routing & ACL enforcement)
+* 1 Switch: Cisco 2960-24TT (VLAN segmentation & Trunk link)
+* 1 Protected Server: Server-PT (192.168.40.10)
+* **10 End Devices (PC-PT):**
+5 Employeeses** (VLAN 10)
+3 IT Staffff** (VLAN 20)
+2 Managersrs** (VLAN 30)
+
+---
+
+## VLAN & IP Addressing Plan
+
+| Department | Devices | VLAN ID | Subnet | Default Gateway | Switch Ports |
+| :--- | :---: | :---: | :--- | :--- | :--- Employeeses** | 5 PCs | VLAN 10 | 192.168.10.0 /24 | 192.168.10.1 | Fa0/1 – Fa0/5 ITIT** | 3 PCs | VLAN 20 | 192.168.20.0 /24 | 192.168.20.1 | Fa0/6 – Fa0/8 Managersrs** | 2 PCs | VLAN 30 | 192.168.30.0 /24 | 192.168.30.1 | Fa0/9 – Fa0/10 Serverer** | 1 Server | VLAN 40 | 192.168.40.0 /24 | 192.168.40.1 | Fa0/11 (192.168.40.10) |Trunk Link:k:** Switch Gig0/1 <-> Router Gig0/0
+
+---
+
+## Security Policy (Extended ACL)
+An extended ACL (ONLY-MANAGERS-TO-SERVER) is applied outbound on subinterface **Gig0/0.40** facing the server netPermit:ermit:** VLAN 30 (Managers: 192.168.30.0/24) -> Server 192.168.40.10
+* **Deny:** VLAN 10 (Employees: 192.168.10.0/24) -> Server 192.168.40.10
+* **Deny:** VLAN 20 (IT: 192.168.20.0/24) -> Server 192.168.40.10
+
+---
+
+## Verification & Test Results
+Connectivity and access control were verified using ICMP ping tests from each department to the server (192.168.40.10):
+* **Managers (192.168.30.2) -> Server (192.168.40.10):** **Successful** (Reply from 192.168.40.10)
+* **Employees (192.168.10.2) -> Server (192.168.40.10):** **Blocked** (Destination host unreachable)
+* **IT (192.168.20.2) -> Server (192.168.40.10):** **Blocked** (Destination host unreachable)
+
+---
+
+## Repository Files
+* VLAN-ACL-Server-Security.pkt — Cisco Packet Tracer simulation file.
+* screenshots/ — Topology diagram and ping verification results.
+* README.md — Project documentation.
